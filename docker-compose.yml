@@ -1,0 +1,24 @@
+version: '4'
+
+services:
+  mongodb:
+    container_name: cshop_product_service_mongodb
+    image: mongo:7.0.5
+    ports:
+      - 27016:27017
+    volumes:
+      - mongo:/data
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=admin
+      - MONGO_INITDB_DATABASE=product-service
+      - PGDATA=/var/lib/postgresql/data
+    networks:
+      - cshop
+
+networks:
+  cshop:
+    driver: bridge
+
+volumes:
+  mongo:
